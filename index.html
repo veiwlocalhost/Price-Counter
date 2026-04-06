@@ -1,0 +1,19 @@
+<div class="price">₹7,279 <span>Per person</span></div>
+
+<div class="flex-mrp">
+  <div>₹9,098</div>
+  <span><strong></strong></span>
+</div>
+
+<script>
+const priceEl = document.querySelector('.price');
+const mrpEl = document.querySelector('.flex-mrp div');
+const discountEl = document.querySelector('.flex-mrp strong');
+
+const price = parseFloat(priceEl.textContent.replace(/[₹,]/g, ''));
+const mrp = parseFloat(mrpEl.textContent.replace(/[₹,]/g, ''));
+
+const discount = Math.round(((mrp - price) / mrp) * 100);
+
+discountEl.textContent = discount + '% Off';
+</script>
